@@ -5,7 +5,8 @@ A static site for Kai's paintings, drawings, writing and marimba, built with
 
 ## Run it
 
-You need [Node.js](https://nodejs.org) 22.12 or newer.
+You need [Node.js](https://nodejs.org) 22.12 or newer. The automatic checks on GitHub
+use Node 24.
 
 ```bash
 npm install
@@ -110,10 +111,19 @@ full for anyone changing the design.
 
 The first time, run `npx playwright install chromium` before `npm run test:e2e`.
 
+Before opening a pull request, run `npm run lint`, `npm run format:check`,
+`npm run check`, `npm test` and `npm run test:e2e`. If the format check
+complains, `npm run format` fixes it.
+
 ## Publishing
 
-Every push to `main` runs all the checks and, if they pass, publishes the site
-to GitHub Pages (`.github/workflows/deploy.yml`).
+Changes go to `main` through a pull request. GitHub runs all the checks on the
+pull request, and once it is merged the site is published to GitHub Pages
+(`.github/workflows/deploy.yml`).
+
+The repository is run by orch. `factory.json` holds the checks a job must
+pass. `main` is protected: the `build` check on GitHub must pass, and nobody
+can push to it directly or force-push.
 
 To move to a custom domain: set `site` to the domain and `base` to `""` in
 `astro.config.ts`, add a `public/CNAME` file containing the domain, and update

@@ -8,13 +8,31 @@ it in plain language.
 ## Commands
 
 - `npm run dev`: dev server at http://localhost:4321/kai-portfolio/
-- `npm run lint`, `npm run format:check`, `npm run check`, `npm test`,
-  `npm run test:e2e`: the checks CI runs before deploying
-  (`.github/workflows/deploy.yml`). Run them all before calling work done.
-  Prettier also checks Markdown, including this file.
+- `npm run format`: fixes what `npm run format:check` reports. Prettier checks
+  Markdown (this file and `README.md`), not `content/`.
 - One unit test file: `npx vitest run src/lib/media.test.ts`
 - One browser test: `npm run build`, then `npx playwright test -g "About"`.
   Playwright serves the built `dist/` on port 4331, so rebuild after changes.
+  Once per machine, run `npx playwright install chromium` first.
+
+## Validating a change
+
+The repository is run by orch. `factory.json` holds the checks a job must
+pass, in this order:
+
+- `lint`: `npm run lint`
+- `format`: `npm run format:check`
+- `check`: `npm run check`
+- `test`: `npm run test`
+- `build`: `npm run build`
+
+CI (`.github/workflows/deploy.yml`) runs the same five and then the browser
+tests (`npx playwright test`). `factory.json` does not run the browser tests,
+so also run `npm run test:e2e` before calling work done.
+
+`main` is protected: the CI check `build` is required, and there is no direct
+push and no force-push. Work lands by pull request; the site deploys after the
+merge.
 
 ## Layout
 
@@ -29,9 +47,14 @@ it in plain language.
 - `src/lib/media.ts`: pure content rules (media kinds, embed links, dates,
   sort order, piece ids, the `TYPES` list, mosaic tile shapes). No Astro
   imports, so Vitest can test it; put new rules here with a test in
-  `media.test.ts`.
+  `media.test.ts`. Unit tests sit beside their module (`src/lib/card.test.ts`
+  too); Vitest picks up `src/**/*.test.ts`.
 - `src/lib/assets.ts`: the Astro side. Resolves a piece's media to built
   assets through `import.meta.glob`.
+- `src/layouts/Base.astro`: the shell every page uses (head, share-card tags,
+  header, footer).
+- `e2e/site.spec.ts`: the browser tests.
+- `factory.json`: the checks orch runs (see Validating a change).
 - `src/pages/`: `index.astro` (mission, type filters, mosaic of pieces newest
   first), `work/[id].astro` (text on the left, media on the right),
   `about.astro`, `404.astro`.
