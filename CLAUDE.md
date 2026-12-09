@@ -9,8 +9,7 @@ it in plain language.
 
 - `npm run dev`: dev server at http://localhost:4321/kai-portfolio/
 - `npm run format`: fixes what `npm run format:check` reports. Prettier checks
-  Markdown too, including this file and `README.md`, but not `content/`, which
-  `.prettierignore` and `eslint.config.js` leave out.
+  Markdown (this file and `README.md`), not `content/`.
 - One unit test file: `npx vitest run src/lib/media.test.ts`
 - One browser test: `npm run build`, then `npx playwright test -g "About"`.
   Playwright serves the built `dist/` on port 4331, so rebuild after changes.
@@ -29,8 +28,7 @@ pass, in this order:
 
 CI (`.github/workflows/deploy.yml`) runs the same five and then the browser
 tests (`npx playwright test`). `factory.json` does not run the browser tests,
-so also run `npm run test:e2e` (build, then Playwright) before calling work
-done.
+so also run `npm run test:e2e` before calling work done.
 
 `main` is protected: the CI check `build` is required, and there is no direct
 push and no force-push. Work lands by pull request; the site deploys after the

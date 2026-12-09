@@ -121,10 +121,9 @@ Changes go to `main` through a pull request. GitHub runs all the checks on the
 pull request, and once it is merged the site is published to GitHub Pages
 (`.github/workflows/deploy.yml`).
 
-The repository is run by orch, a tool that carries out changes as jobs.
-`factory.json` holds the checks a job must pass. `main` is protected: the
-`build` check on GitHub must pass, and nobody can push to it directly or
-force-push.
+The repository is run by orch. `factory.json` holds the checks a job must
+pass. `main` is protected: the `build` check on GitHub must pass, and nobody
+can push to it directly or force-push.
 
 To move to a custom domain: set `site` to the domain and `base` to `""` in
 `astro.config.ts`, add a `public/CNAME` file containing the domain, and update
